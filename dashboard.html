@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>FUGA Campus Navigator - Dashboard</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="images/icon-192.png">
+  <meta name="theme-color" content="#004080">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <button id="menuBtn" onclick="toggleSidebar()" aria-label="Open navigation">☰</button>
+
+  <div id="dashboard" class="dashboard-open">
+    <div id="mySidenav" class="sidebar">
+      <a href="javascript:void(0)" class="closebtn" onclick="closeNav()" aria-label="Close navigation">&times;</a>
+      <h2>FUGA NAV</h2>
+      <button type="button" onclick="showMap()">🗺 Campus Map</button>
+      <button type="button" onclick="openOnlineMap()">🌍 Online Map</button>
+      <button type="button" onclick="showAbout()">ℹ About</button>
+      <button type="button" onclick="promptInstall()" id="installBtn" class="hidden">📥 Install App</button>
+      <button type="button" onclick="logout()">🚪 Logout</button>
+    </div>
+
+    <div class="content">
+      <div class="student-card">
+        <h3 id="studentName"></h3>
+        <p id="studentInfo"></p>
+      </div>
+
+      <div class="route-box">
+        <h3>Route Finder</h3>
+        <div class="field-group">
+          <label for="start">Start</label>
+          <select id="start"></select>
+        </div>
+        <div class="field-group">
+          <label for="destination">Destination</label>
+          <select id="destination"></select>
+        </div>
+        <button type="button" onclick="findRoute()">Find Route</button>
+        <div class="result">
+          <p id="routePath"></p>
+          <p id="distance"></p>
+          <p id="time"></p>
+        </div>
+      </div>
+
+      <section class="map-area" id="mapSection">
+        <div class="map-header">
+          <h3>Campus Map</h3>
+          <button type="button" onclick="showAbout()">About</button>
+        </div>
+        <div class="map-container">
+          <img src="images/map.png" id="campusMap" alt="FUGA campus map">
+          <canvas id="routeCanvas"></canvas>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(reg => console.log('SW Registered', reg))
+          .catch(err => console.warn('SW Failed', err));
+      });
+    }
+  </script>
+
+  <footer class="copyright-footer">
+    © 2026 FUGA Campus Navigator. Developed by Lawan Adamu Muhammad. All Rights Reserved.
+  </footer>
+</body>
+</html>
